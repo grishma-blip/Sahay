@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahay</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^0.14.0",
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.395.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+    <script type="module" src="/index.tsx"></script>
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <div id="landing-page" class="hidden">
+        <header class="landing-header">
+            <div class="landing-container">
+                <div class="logo">
+                    <img src="logo-bg-rm.png" alt="Sahay Logo" />
+                    <span class="logo-text-bold">सहाय</span>
+                </div>
+                <nav class="landing-nav">
+                    <a href="#features">Features</a>
+                    <button id="login-btn-nav" class="cta-button secondary">Login</button>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="landing-container">
+                <h1>Your Personal Guide to Mental Well-being.</h1>
+                <p>Sahay offers a safe and supportive space for Indian students to navigate academic pressure, career stress, family expectations, and the challenges of student life. Confidential, accessible, and always here for you.</p>
+                <button id="login-btn" class="cta-button primary">Login</button>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="landing-container">
+                <h2>A comprehensive toolkit for your mind.</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="icon-container" id="feature-icon-1"></span>
+                        </div>
+                        <h3>Confidential Conversations</h3>
+                        <p>Talk about academic pressure, career anxiety, family expectations, and personal struggles with an empathetic AI assistant, available 24/7 in a secure environment.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="icon-container" id="feature-icon-2"></span>
+                        </div>
+                        <h3>Curated Resource Library</h3>
+                        <p>Access articles and guides tailored for Indian students covering JEE/NEET stress, career guidance, relationship issues, and building resilience in competitive environments.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="icon-container" id="feature-icon-3"></span>
+                        </div>
+                        <h3>Real-time Voice Mode</h3>
+                        <p>Engage in hands-free voice conversations in Hindi or English for immediate support whenever you need it, understanding Indian cultural context.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="landing-footer">
+            <div class="landing-container">
+                <p>&copy; 2024 Sahay. All rights reserved.</p>
+                <p class="disclaimer">Disclaimer: Sahay is an AI assistant and not a replacement for professional
+                    medical advice, diagnosis, or treatment. Please consult a qualified mental health professional, psychiatrist, or counselor for any medical concerns. For emergencies, contact your local emergency services.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="login-selection-page" class="login-selection-page hidden">
+        <div class="login-container">
+            <div class="logo">
+                <img src="logo-bg-rm.png" alt="Sahay Logo" />
+                <span>Sahay</span>
+            </div>
+            <h1>Choose Login Type</h1>
+            <p>Please select how you would like to login to Sahay</p>
+            <div class="login-buttons">
+                <button id="student-login-btn" class="cta-button primary">Login as Student</button>
+                <button id="admin-login-btn" class="cta-button secondary">Login as Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="student-login-page" class="login-page hidden">
+        <div class="login-container">
+            <div class="logo">
+                <img src="logo-bg-rm.png" alt="Sahay Logo" />
+                <span>Sahay</span>
+            </div>
+            <h1>Student Login</h1>
+            <form id="student-login-form" class="login-form">
+                <div class="form-group">
+                    <label for="student-email">Email</label>
+                    <input type="email" id="student-email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="student-password">Password</label>
+                    <input type="password" id="student-password" name="password" required />
+                </div>
+                <button type="submit" class="cta-button primary">Login</button>
+            </form>
+            <button id="back-to-login-selection-1" class="back-btn">← Back</button>
+        </div>
+    </div>
+
+    <div id="admin-login-page" class="login-page hidden">
+        <div class="login-container">
+            <div class="logo">
+                <img src="logo-bg-rm.png" alt="Sahay Logo" />
+                <span>Sahay</span>
+            </div>
+            <h1>Admin Login</h1>
+            <form id="admin-login-form" class="login-form">
+                <div class="form-group">
+                    <label for="admin-email">Email</label>
+                    <input type="email" id="admin-email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" name="password" required />
+                </div>
+                <button type="submit" class="cta-button primary">Login</button>
+            </form>
+            <button id="back-to-login-selection-2" class="back-btn">← Back</button>
+        </div>
+    </div>
+
+    <main id="app-root" class="app-container hidden">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-header">
+                    <img src="logo-bg-rm.png" alt="App logo" class="logo-icon" />
+                    <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle sidebar">
+                        <span class="icon-container" id="sidebar-toggle-icon"></span>
+                    </button>
+                </div>
+                <nav class="sidebar-nav">
+                    <button id="home-btn" class="nav-item">
+                        <span class="icon-container icon" id="home-icon"></span>
+                        <span class="nav-text">Home</span>
+                    </button>
+                    <button id="resources-btn" class="nav-item">
+                        <span class="icon-container icon" id="resources-icon"></span>
+                        <span class="nav-text">Resources</span>
+                    </button>
+                    <button id="settings-btn" class="nav-item">
+                        <span class="icon-container icon" id="settings-icon"></span>
+                        <span class="nav-text">Settings</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-history">
+                <div class="history-header">
+                    <span class="nav-text">Recent</span>
+                </div>
+                <ul id="chat-history-list" class="history-list">
+                    <!-- Chat history items will be added here -->
+                </ul>
+            </div>
+        </aside>
+        <section class="chat-container">
+            <header class="chat-header">
+                <button id="profile-btn" class="icon-btn profile-btn" aria-label="User profile">
+                    <span class="icon-container" id="profile-icon-header"></span>
+                </button>
+            </header>
+            <div id="welcome-screen" class="welcome-screen">
+                <h1 class="welcome-logo-text">सहाय</h1>
+                <h2>Namaste! How can I help you today?</h2>
+                <div class="prompt-starters-grid">
+                    <button class="prompt-starter">JEE/NEET stress is overwhelming</button>
+                    <button class="prompt-starter">Family pressure about career</button>
+                    <button class="prompt-starter">Worried about placements</button>
+                    <button class="prompt-starter">Feeling homesick at college</button>
+                </div>
+            </div>
+            <div id="chat-messages" class="chat-messages hidden">
+                <!-- Chat messages will be dynamically inserted here -->
+            </div>
+            <div class="chat-input-area">
+                <form id="chat-form" class="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask anything" aria-label="Chat message"
+                        autocomplete="off" />
+                    <button type="button" class="icon-btn" id="mic-btn" aria-label="Use microphone">
+                        <span class="icon-container" id="mic-btn-icon"></span>
+                    </button>
+                    <button type="button" class="icon-btn" id="action-btn" aria-label="Voice mode">
+                        <span class="icon-container" id="action-btn-icon"></span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="resources-page" class="resources-page hidden">
+            <div class="resources-header">
+                <h1>Resource Library</h1>
+                <p class="resources-intro">Explore these curated articles and guides specifically designed for Indian students to navigate academic pressure, cultural expectations, and personal growth.</p>
+            </div>
+
+            <div class="resources-category">
+                <h2 class="category-title">Academic & Career Stress</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3>Managing JEE/NEET Pressure</h3>
+                        <p>Strategies to cope with competitive exam stress, parental expectations, and maintaining mental health during preparation.</p>
+                        <a href="#" class="resource-link" data-article="competitiveExams">Read More &rarr;</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Placement Anxiety & Career Fears</h3>
+                        <p>Navigate job market uncertainties, interview stress, and building confidence for your career journey.</p>
+                        <a href="#" class="resource-link" data-article="placementStress">Read More &rarr;</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Academic Burnout Recovery</h3>
+                        <p>Recognize signs of academic burnout common in Indian education system and learn recovery strategies.</p>
+                        <a href="#" class="resource-link" data-article="academicBurnout">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resources-category">
+                <h2 class="category-title">Family & Cultural Challenges</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3>Dealing with Family Expectations</h3>
+                        <p>Balance personal aspirations with family pressure and communicate your choices effectively.</p>
+                        <a href="#" class="resource-link" data-article="familyPressure">Read More &rarr;</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Financial Stress & Education</h3>
+                        <p>Cope with financial pressures of education, scholarship stress, and economic anxiety affecting studies.</p>
+                        <a href="#" class="resource-link" data-article="financialStress">Read More &rarr;</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Hostel Life & Homesickness</h3>
+                        <p>Adapt to hostel life, manage homesickness, and build new relationships away from home.</p>
+                        <a href="#" class="resource-link" data-article="hostelLife">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resources-category">
+                <h2 class="category-title">Personal Well-being</h2>
+                <div class="resources-grid">
+                   <div class="resource-card">
+                        <h3>Understanding Anxiety & Depression</h3>
+                        <p>Recognize mental health symptoms and learn coping strategies suitable for Indian cultural context.</p>
+                        <a href="#" class="resource-link" data-article="anxiety">Read More &rarr;</a>
+                    </div>
+                     <div class="resource-card">
+                        <h3>Mindfulness & Meditation</h3>
+                        <p>Incorporate traditional Indian mindfulness practices and modern techniques for mental peace.</p>
+                        <a href="#" class="resource-link" data-article="mindfulness">Read More &rarr;</a>
+                    </div>
+                     <div class="resource-card">
+                        <h3>Building Resilience</h3>
+                        <p>Develop emotional strength to handle academic and personal challenges in Indian society.</p>
+                        <a href="#" class="resource-link" data-article="resilience">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>        <section id="settings-page" class="settings-page hidden">
+            <div class="settings-header">
+                <h1>Settings</h1>
+            </div>
+            <div class="settings-card">
+                <h3>Appearance</h3>
+                <p>Customize the look and feel of the application.</p>
+                <div class="theme-selector">
+                    <button class="theme-btn" data-theme="light" aria-label="Switch to light theme">
+                        <span class="icon-container" id="theme-icon-light"></span>
+                        <span>Light</span>
+                    </button>
+                    <button class="theme-btn" data-theme="dark" aria-label="Switch to dark theme">
+                        <span class="icon-container" id="theme-icon-dark"></span>
+                        <span>Dark</span>
+                    </button>
+                    <button class="theme-btn" data-theme="system" aria-label="Switch to system theme">
+                        <span class="icon-container" id="theme-icon-system"></span>
+                        <span>System</span>
+                    </button>
+                </div>
+            </div>
+            <div class="settings-card">
+                <h3>Account</h3>
+                <p>Manage your account settings.</p>
+                <button id="logout-btn" class="cta-button secondary">Logout</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="admin-root" class="admin-container hidden">
+        <div class="admin-dashboard">
+            <header class="admin-header">
+                <div class="logo">
+                    <img src="logo-bg-rm.png" alt="Sahay Logo" />
+                    <span>Sahay Admin</span>
+                </div>
+                <button id="admin-logout-btn" class="cta-button secondary">Logout</button>
+            </header>
+            <div class="admin-content">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to the Sahay admin panel. Here you can manage users, view analytics, and configure system
+                    settings.</p>
+                <!-- Admin functionality will be added here -->
+            </div>
+        </div>
+    </main>
+
+    <div id="crisis-modal" class="crisis-modal hidden">
+        <div class="crisis-content">
+            <button id="crisis-modal-close-btn" class="modal-close-btn" aria-label="Close">
+                <span class="icon-container" id="crisis-modal-close-icon"></span>
+            </button>
+            <h2>Your Safety is Most Important</h2>
+            <p>It sounds like you are going through a difficult time. Please reach out for help. You are not alone, and
+                there are people who want to support you.</p>
+            <p>Connect with a real person right now:</p>
+            <div class="crisis-resources">
+                <a href="tel:9152987821" class="crisis-link">
+                    <strong>Call 9152987821</strong> (India)
+                    <span>iCALL Mental Health Helpline</span>
+                </a>
+                <a href="tel:08046110007" class="crisis-link">
+                    <strong>Call 080-46110007</strong> (India)
+                    <span>Sneha Suicide Prevention Helpline</span>
+                </a>
+                <a href="https://www.vandrevalafoundation.com/get-help" target="_blank" class="crisis-link">
+                    <strong>Vandrevala Foundation</strong>
+                    <span>24/7 Helpline: 9999 666 555</span>
+                </a>
+                <a href="tel:08025497777" class="crisis-link">
+                    <strong>Call 080-25497777</strong> (India)
+                    <span>Parivarthan Counselling Training & Research Centre</span>
+                </a>
+            </div>
+            <p class="small-text">If you are in immediate danger, please call 100 (Police) or 102 (Emergency Medical Services) or your local emergency number.</p>
+        </div>
+    </div>
+
+    <div id="article-modal" class="article-modal hidden">
+        <div class="modal-content">
+            <button id="modal-close-btn" class="modal-close-btn" aria-label="Close article">
+                <span class="icon-container" id="modal-close-icon"></span>
+            </button>
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <section id="voice-mode-screen" class="voice-mode-screen hidden">
+        <button id="voice-mode-close-btn" class="voice-mode-close-btn" aria-label="End voice session">
+            <span class="icon-container" id="voice-mode-close-icon"></span>
+        </button>
+        <div id="voice-visualizer" class="voice-visualizer"></div>
+        <p id="voice-transcript" class="voice-transcript"></p>
+    </section>
+
+</body>
+
+</html>
